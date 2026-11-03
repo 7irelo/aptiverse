@@ -48,7 +48,7 @@ internal static class ConsentEndpoints
             .ProducesProblem(StatusCodes.Status429TooManyRequests);
     }
 
-    private static async Task<Results<Ok<ConsentView>, ProblemHttpResult>> GrantAsync(
+    private static async Task<Results<Ok<ParentalConsentView>, ProblemHttpResult>> GrantAsync(
         Guid studentId,
         GrantConsentRequest request,
         ClaimsPrincipal user,

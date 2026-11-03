@@ -30,7 +30,7 @@ internal sealed partial class GrantConsentHandler(
 {
     private FamilyDbContext Db => outbox.DbContext;
 
-    public async Task<Result<ConsentView>> HandleAsync(
+    public async Task<Result<ParentalConsentView>> HandleAsync(
         Guid parentUserId,
         Guid studentUserId,
         GrantConsentRequest request,
@@ -69,13 +69,13 @@ internal sealed partial class GrantConsentHandler(
             return FamilyErrors.ConsentNotNeeded;
         }
 
-        return await FamilyLocks.RunAsync<Result<ConsentView>>(Db, studentUserId, async () =>
+        return await FamilyLocks.RunAsync<Result<ParentalConsentView>>(Db, studentUserId, async () =>
         {
             var current = await Db.CurrentConsentAsync(studentUserId, cancellationToken);
             if (current is { IsGrant: true })
             {
                 return current.ParentUserId == parentUserId
-                    ? ConsentView.Of(studentAge.IsMinor, current, parentUserId)
+                    ? ParentalConsentView.Of(studentAge.IsMinor, current, parentUserId)
                     : FamilyErrors.ConsentAlreadyGranted;
             }
 
@@ -88,7 +88,7 @@ internal sealed partial class GrantConsentHandler(
 
             FamilyMetrics.ConsentChanged(ConsentActions.Granted);
             LogGranted(logger, parentUserId, studentUserId, version);
-            return ConsentView.Of(studentAge.IsMinor, record, parentUserId);
+            return ParentalConsentView.Of(studentAge.IsMinor, record, parentUserId);
         }, cancellationToken);
     }
 

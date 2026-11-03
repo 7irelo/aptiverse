@@ -6971,7 +6971,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ConsentView"
+                  "$ref": "#/components/schemas/ParentalConsentView"
                 }
               }
             }
@@ -8201,7 +8201,7 @@
             "$ref": "#/components/schemas/SharingFlags"
           },
           "consent": {
-            "$ref": "#/components/schemas/ConsentView"
+            "$ref": "#/components/schemas/ParentalConsentView"
           }
         }
       },
@@ -10501,6 +10501,36 @@
           },
           "hasNextPage": {
             "type": "boolean"
+          }
+        }
+      },
+      "ParentalConsentView": {
+        "required": [
+          "status",
+          "grantedByYou",
+          "grantedAt",
+          "documentVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "grantedByYou": {
+            "type": "boolean"
+          },
+          "grantedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "documentVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

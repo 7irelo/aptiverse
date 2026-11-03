@@ -29,7 +29,7 @@ internal sealed record ChildView(
     string Relationship,
     DateTimeOffset LinkedAt,
     SharingFlags Sharing,
-    ConsentView Consent);
+    ParentalConsentView Consent);
 
 internal sealed class ListChildrenHandler(
     FamilyDbContext db,
@@ -67,7 +67,7 @@ internal sealed class ListChildrenHandler(
                 link.Relationship,
                 link.LinkedAt,
                 link.Sharing,
-                ConsentView.Of(age?.IsMinor, consent, parentUserId)));
+                ParentalConsentView.Of(age?.IsMinor, consent, parentUserId)));
         }
 
         return new ChildrenView(children, await allowance.ForAsync(parentUserId, cancellationToken));

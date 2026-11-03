@@ -49,17 +49,17 @@ public sealed class PolicyTests
         var grant = ParentalConsentRecord.Grant(student, parent, "v1", "127.0.0.1", "ua", TestDb.Now);
         var withdrawn = ParentalConsentRecord.Withdraw(grant, ConsentRecordSources.Parent, TestDb.Now.AddDays(1));
 
-        Assert.Equal(ConsentStatuses.NotRequired, ConsentView.Of(false, grant, parent).Status);
-        Assert.Equal(ConsentStatuses.Required, ConsentView.Of(true, null, parent).Status);
-        Assert.Equal(ConsentStatuses.Required, ConsentView.Of(null, null, parent).Status);
+        Assert.Equal(ConsentStatuses.NotRequired, ParentalConsentView.Of(false, grant, parent).Status);
+        Assert.Equal(ConsentStatuses.Required, ParentalConsentView.Of(true, null, parent).Status);
+        Assert.Equal(ConsentStatuses.Required, ParentalConsentView.Of(null, null, parent).Status);
 
-        var granted = ConsentView.Of(true, grant, parent);
+        var granted = ParentalConsentView.Of(true, grant, parent);
         Assert.Equal(ConsentStatuses.Granted, granted.Status);
         Assert.True(granted.GrantedByYou);
         Assert.Equal("v1", granted.DocumentVersion);
-        Assert.False(ConsentView.Of(true, grant, other).GrantedByYou);
+        Assert.False(ParentalConsentView.Of(true, grant, other).GrantedByYou);
 
-        var after = ConsentView.Of(true, withdrawn, parent);
+        var after = ParentalConsentView.Of(true, withdrawn, parent);
         Assert.Equal(ConsentStatuses.Withdrawn, after.Status);
         Assert.Null(after.GrantedAt);
     }

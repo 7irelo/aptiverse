@@ -30,12 +30,12 @@ internal sealed record LinkView(
 /// <param name="GrantedByYou">True when the caller is the consenting parent.</param>
 /// <param name="GrantedAt">When the current consent was given; null unless granted.</param>
 /// <param name="DocumentVersion">The consent text version confirmed; null unless granted.</param>
-internal sealed record ConsentView(string Status, bool GrantedByYou, DateTimeOffset? GrantedAt, string? DocumentVersion)
+internal sealed record ParentalConsentView(string Status, bool GrantedByYou, DateTimeOffset? GrantedAt, string? DocumentVersion)
 {
     /// <param name="isMinor">From Identity: under 18, or null while the date of birth is unknown (treated as a minor).</param>
     /// <param name="current">The student's latest consent row.</param>
     /// <param name="viewerUserId">The caller.</param>
-    public static ConsentView Of(bool? isMinor, ParentalConsentRecord? current, Guid viewerUserId)
+    public static ParentalConsentView Of(bool? isMinor, ParentalConsentRecord? current, Guid viewerUserId)
     {
         if (isMinor == false)
         {
