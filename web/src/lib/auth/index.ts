@@ -8,7 +8,14 @@
  *
  * The shell only depends on getSessionUser() and the SessionUser type.
  */
-export { can, requirePermission, requireRole, requireUser } from "./guards";
+export {
+  can,
+  checkAreaAccess,
+  requirePermission,
+  requireRole,
+  requireUser,
+} from "./guards";
+export { permissionMayOpen, requiredPermission } from "./permission-areas";
 export { resolveLanding, roleMayOpen, ROLE_HOME } from "./landing";
 export {
   DEV_SESSION_COOKIE,

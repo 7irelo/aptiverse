@@ -8,6 +8,7 @@
 export const BFF_ALLOWED_PREFIXES = [
   "academics",
   "ai",
+  "family",
   "legal",
   "me",
   "practice",

@@ -98,6 +98,9 @@ export const config = {
     "/parent/:path*",
     "/refer/:path*",
     "/admin/:path*",
+    // Not guarded (decideRoute lets it through), but the invite accept page
+    // reads the session, so stale tokens are refreshed before it renders.
+    "/family/:path*",
     // Auth pages: a stale session is refreshed or cleared before they decide
     // whether the visitor is signed in (no login and dashboard loop).
     "/login",

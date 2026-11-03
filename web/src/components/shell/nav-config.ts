@@ -109,6 +109,13 @@ const studentNav: ConfigNavigation = {
           href: "/dashboard/notifications",
           icon: "bell",
         },
+        {
+          id: "family",
+          label: "Family",
+          href: "/dashboard/settings/family",
+          icon: "users",
+          permission: "family.student",
+        },
         { id: "refer", label: "Refer and earn", href: "/refer", icon: "gift" },
         {
           id: "billing",
@@ -142,6 +149,7 @@ const parentNav: ConfigNavigation = {
           label: "My students",
           href: "/parent/students",
           icon: "users",
+          permission: "family.parent",
         },
         {
           id: "wellbeing",

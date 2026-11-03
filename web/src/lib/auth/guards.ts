@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { ROLE_HOME } from "./landing";
 import type { Role, SessionUser } from "./map-me";
+import { permissionMayOpen } from "./permission-areas";
 import { getSessionUser } from "./session-user";
 
 /** Pure permission check, safe to call anywhere a SessionUser is at hand. */
@@ -36,4 +37,17 @@ export async function requirePermission(
   const user = await requireUser();
   if (!can(user, permission)) redirect(ROLE_HOME[user.role]);
   return user;
+}
+
+/**
+ * For pages in a permission area (permission-areas.ts): the signed-in user
+ * and whether they may see the page. Returns a value instead of redirecting
+ * so the page renders its forbidden state; a redirect to the role home could
+ * loop when the home is itself in the area.
+ */
+export async function checkAreaAccess(
+  path: string,
+): Promise<{ user: SessionUser; allowed: boolean }> {
+  const user = await requireUser(path);
+  return { user, allowed: permissionMayOpen(user.permissions, path) };
 }
