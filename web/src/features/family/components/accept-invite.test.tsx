@@ -8,7 +8,7 @@ import type { LinkView } from "@/lib/api/generated/model";
 import { PENDING_INVITE_KEY, readInviteToken } from "../lib/invite-token";
 import { AcceptInvite } from "./accept-invite";
 
-const TOKEN = "Qm9vZ2llLXRva2VuLWZvci10ZXN0aW5nLW9ubHktMTIzNDU2Nzg5";
+const TOKEN = "t".repeat(52);
 
 const link = {
   linkId: "11111111-1111-4111-8111-111111111111",
